@@ -1,0 +1,7 @@
+# Locally fetched upstream runtime
+/runtime/incari-upstream/
+
+# Build outputs and package installs
+**/build/
+/**/node_modules/
+/.gradle/
