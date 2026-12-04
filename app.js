@@ -2,8 +2,9 @@ const launchButton = document.querySelector("#launchButton");
 const launchStatus = document.querySelector("#launchStatus");
 
 launchButton.addEventListener("click", () => {
-  launchStatus.textContent = "The Eaglercraft 26.3 runtime has not been connected yet.";
-  launchButton.textContent = "RUNTIME NOT INSTALLED";
+  launchStatus.textContent =
+    "Runtime source is pinned. Build it locally, then connect its browser output here.";
+  launchButton.textContent = "RUNTIME BUILD PENDING";
   launchButton.disabled = true;
   launchButton.setAttribute("aria-disabled", "true");
   launchButton.style.opacity = "0.7";
