@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root{color-scheme:dark;--bg:#09090d;--panel:#111117;--line:#26232c;--red:#e12b3f;--text:#f4f1f2;--muted:#96919b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"DM Sans",Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.ambient{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(120px);opacity:.13;pointer-events:none}
+.ambient-one{background:#c91e36;top:80px;right:8%}.ambient-two{background:#6b1424;bottom:0;left:-220px}
+.topbar{height:82px;max-width:1200px;margin:auto;padding:0 34px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font-size:13px;font-weight:800;letter-spacing:2px}
+.brand-mark{width:31px;height:31px;display:grid;place-items:center;background:var(--red);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-family:"Barlow Condensed";font-size:22px;color:white}
+.brand-light{font-weight:500;color:#a7a1aa;margin-left:4px}
+nav{display:flex;gap:34px}nav a{color:#89838d;text-decoration:none;font-size:12px;transition:.2s}nav a:hover,nav a.active{color:white}
+.version-pill{font-size:10px;letter-spacing:1.2px;color:#c9c3cc;border:1px solid #34303a;padding:9px 12px;border-radius:3px}.version-pill i,.eyebrow span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:7px;box-shadow:0 0 12px var(--red)}
+main{max-width:1200px;margin:auto;padding:0 34px}
+.hero{min-height:560px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:58px 0 64px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#b4adb7;font-weight:700}.hero h1,.about h2{font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(68px,9vw,116px);line-height:.82;letter-spacing:-1px;margin:27px 0 22px;font-weight:900}.hero h1 em,.about h2 em{font-style:normal;color:var(--red);text-shadow:0 0 38px #c51e353b}
+.intro{max-width:440px;color:#aaa4ae;line-height:1.8;font-size:14px}
+.actions{display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}
+button,a{font-family:inherit}.primary-button{border:0;background:var(--red);color:white;padding:16px 22px;font-weight:800;font-size:11px;letter-spacing:1.2px;cursor:pointer;box-shadow:0 8px 32px #d31e3530;transition:transform .2s,background .2s}.primary-button:hover{background:#f13b50;transform:translateY(-2px)}.play-icon{font-size:10px;margin-right:9px}
+.secondary-button{color:#c4bec7;text-decoration:none;font-size:10px;letter-spacing:1.2px;font-weight:700}.secondary-button span{color:var(--red);margin-left:8px}
+.launch-note{font-size:10px;color:#77717c;margin-top:18px;letter-spacing:.4px}
+.hero-art{height:390px;position:relative;display:grid;place-items:center}
+.orbit{position:absolute;border:1px solid #79202f55;border-radius:50%;transform:rotate(-28deg)}.orbit-outer{width:340px;height:340px;border-style:dashed;animation:spin 45s linear infinite}.orbit-inner{width:250px;height:250px;border-color:#d52a3d66;box-shadow:0 0 70px #c51e3515,inset 0 0 70px #c51e3510}
+.core{width:150px;height:174px;display:grid;place-items:center;background:linear-gradient(145deg,#301018,#110d13 65%);clip-path:polygon(50% 0,92% 22%,82% 78%,50% 100%,18% 78%,8% 22%);border:1px solid #b82a3b;filter:drop-shadow(0 0 35px #df1e3d44);position:relative}
+.core:before{content:"";position:absolute;inset:8px;clip-path:inherit;border:1px solid #a52a3a;background:linear-gradient(145deg,#50152255,transparent)}
+.core span{font-family:"Barlow Condensed";font-size:104px;font-weight:900;color:#f5e9eb;text-shadow:0 0 28px #e12b3f80;z-index:1}
+.art-caption{position:absolute;bottom:0;display:flex;flex-direction:column;align-items:center;gap:5px;letter-spacing:3px}.art-caption b{font-size:11px}.art-caption span{font-size:8px;color:#77717c}
+@keyframes spin{to{transform:rotate(332deg)}}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 110px}.info-card{background:linear-gradient(145deg,#141319,#0e0d12);border:1px solid var(--line);padding:24px;min-height:175px}.card-index{font-size:9px;color:var(--red);letter-spacing:1.5px;font-weight:700}.info-card h2{font-size:17px;margin:19px 0 9px}.info-card p{font-size:11px;color:#928c96;line-height:1.7;margin:0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:0 0 100px}.about h2{font-size:65px;margin:22px 0}.status-panel{border:1px solid var(--line);background:#100f14;padding:8px 22px}.status-row{display:flex;justify-content:space-between;gap:15px;padding:17px 0;border-bottom:1px solid #26232c;font-size:11px;color:#b8b2bc}.status-row:last-child{border:0}.status-row b{font-size:9px;letter-spacing:.8px}.ready{color:#83c99b}.pending{color:#e5a64c}.muted{color:#77717c}
+footer{max-width:1200px;margin:auto;border-top:1px solid #24212a;padding:23px 34px;display:flex;justify-content:space-between;color:#716b76;font-size:9px;letter-spacing:1.5px}
+@media(max-width:760px){.topbar{padding:0 20px;height:70px}nav{gap:14px}nav a{font-size:10px}.version-pill{display:none}main{padding:0 20px}.hero{grid-template-columns:1fr;padding:70px 0 40px;gap:10px}.hero-art{height:300px;grid-row:1}.orbit-outer{width:270px;height:270px}.orbit-inner{width:200px;height:200px}.core{width:120px;height:140px}.core span{font-size:82px}.hero h1{font-size:82px}.info-grid{grid-template-columns:1fr;margin-bottom:75px}.info-card{min-height:unset}.about{grid-template-columns:1fr;gap:20px;padding-bottom:70px}.about h2{font-size:58px}footer{padding:20px;gap:10px;font-size:8px}}
+@media(max-width:390px){nav{gap:9px}.brand{font-size:11px;letter-spacing:1px}.brand-mark{width:27px;height:27px}}
