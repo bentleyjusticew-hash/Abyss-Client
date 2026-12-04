@@ -1,43 +1,45 @@
-# Abyss browser runtime
+# Abyss 26.2 browser runtime
 
-Abyss uses a pinned upstream browser-runtime source as its first playable-runtime foundation. The source is fetched locally by `scripts/bootstrap-runtime.ps1`; it is not copied into this repository.
+## Target
 
-## Pinned source
+- Minecraft / Eaglercraft: 26.2
+- Platform: browser
+- Rendering: WebGL
+- Compilation: TeaVM / WebAssembly
+- Networking: Eaglercraft-compatible browser WebSocket transport
+- Desktop and Rust targets: excluded
 
-- Project: [incari-client/incari-client](https://github.com/incari-client/incari-client)
-- Revision: `12ed309339ffc2a8535e079e1d2271861c17d2f2`
-- Target: Minecraft Java Edition 26.3, in a browser through TeaVM/WebAssembly and WebGL2
-- Runtime licence: GPL-3.0-or-later with the upstream `LICENSE-EXCEPTION.txt`
+Abyss uses its own launcher and browser integration. It does not use Incari, GX Client, Chromium Client, DylanClient, or another finished client as its codebase.
 
-The upstream source repository does not contain Minecraft game code or assets. Its setup process downloads the official game from Mojang and decompiles it locally. You must follow Mojang's terms and the upstream project's usage rules. Do not commit generated game files, game assets, compiled client builds, or private account data.
+## What is required
 
-## Keep the browser path only
+A playable 26.2 client needs the complete 26.2 Eaglercraft build kit, including its matching source patch bundle, project skeleton, platform sources, browser target, build scripts, and required third-party notices. It also requires a legitimate local Minecraft 26.2 client JAR and the toolchain specified by that kit.
 
-Abyss's initial target is the browser build. Use the upstream `app-web` path and its required dependencies:
+A public patcher source repository by itself is not a complete build kit. Some public 26.2 patcher exports explicitly omit the source patch bundle, project skeleton, resource overlay, game source, and other required inputs. A repository with no reuse licence is not permission to copy its code into Abyss.
 
-- `app-web` — browser entry point, loader, and TeaVM build
-- `platform-api` and `platform-web` — browser input, canvas, audio, storage, and WebSocket platform
-- `render-webgl2` — browser graphics backend
-- `client`, `net`, and `mesher` — game integration, Eagler WebSocket protocol, and terrain work
-- `web-classlib` and the upstream build tools — TeaVM compatibility and build pipeline
+The documented 26.2 build process requires Java 17 for source reconstruction, Java 25 for compilation, Node/npm, and at least a 10 GiB build-memory budget plus operating-system reserve. 16 GiB system RAM is described as the practical minimum, not a guarantee that every machine will complete the build.
 
-The upstream Gradle dependency graph may require supporting modules such as `framework`, `features`, `online`, or `via`; do not delete them until that graph and the build tests prove they are unused. Abyss will not build the desktop target or the experimental Rust target. No Rust runtime is part of the Abyss browser target.
+## Local build output
 
-## Bootstrap on Windows
+When the authorized kit has been supplied and its instructions followed, configure its standalone HTML output as:
 
-From the repository root in PowerShell:
+`runtime/build/abyss-26.2-u2.html`
 
-```powershell
-.scriptsootstrap-runtime.ps1
-cd .untimeincari-upstream
-npm ci
-.incari.cmd setup
-.gradlew.bat :app-web:teavm
-.gradlew.bat :app-web:serve
-```
+Do not add the Minecraft JAR, decompiled source, game assets, resource overlays, source patch archives, or generated client to this Git repository. Keep them in the local build workspace and follow the source kit's and Mojang's applicable terms.
 
-The upstream setup requires its documented JDK, Node.js, memory, and official Minecraft account prerequisites. The browser runtime must be built and tested locally before Abyss can point its launch flow at it.
+## Abyss integration
 
-## Integration boundary
+The launcher looks for the local output at `runtime/build/abyss-26.2-u2.html`. It opens that file in an embedded browser frame only after checking that the output exists. The launcher must show a useful missing-build message otherwise.
 
-The upstream runtime remains a separately licensed component. Abyss's original black/red launcher and UI remain in the root project. Any modifications to upstream GPL-covered code must retain its notices, be marked as modified, and be made available under the applicable GPL terms. Third-party libraries keep their own licences.
+Before calling the client playable, test:
+- Startup and title screen
+- Single-player world creation and loading
+- Keyboard and mouse controls
+- WebGL rendering
+- Browser audio
+- Eaglercraft WebSocket multiplayer
+- World saving and browser persistence
+
+## Current status
+
+The Abyss launcher integration is being prepared. The complete authorized 26.2 build kit and local official client JAR have not been added to this project, and no playable runtime has been built or verified yet.
