@@ -1,20 +1,20 @@
 const launchButton = document.querySelector("#launchButton");
 const launchStatus = document.querySelector("#launchStatus");
 
-const runtimeUrl = "./runtime/build/abyss-26.2-u2.html";
+const runtimeUrl = "./runtime/build/eaglercraft-26.2.html";
 
 launchButton.addEventListener("click", async () => {
   launchButton.disabled = true;
-  launchStatus.textContent = "Checking for the local Eaglercraft 26.2 build…";
+  launchStatus.textContent = "Checking for the original Eaglercraft 26.2 build…";
 
   try {
     const response = await fetch(runtimeUrl, { method: "HEAD", cache: "no-store" });
     if (!response.ok) {
-      throw new Error("The runtime build is not present yet.");
+      throw new Error("The original 26.2 runtime is not present yet.");
     }
 
     const frame = document.createElement("iframe");
-    frame.title = "Abyss Client — Eaglercraft 26.2";
+    frame.title = "Abyss Client — original Eaglercraft 26.2";
     frame.src = runtimeUrl;
     frame.allow = "fullscreen; autoplay; gamepad";
     frame.referrerPolicy = "no-referrer";
@@ -52,10 +52,10 @@ launchButton.addEventListener("click", async () => {
     });
 
     document.body.append(frame, closeButton);
-    launchStatus.textContent = "Opening the local Eaglercraft 26.2 build…";
+    launchStatus.textContent = "Opening the original Eaglercraft 26.2 build…";
   } catch (error) {
     launchStatus.textContent =
-      "Runtime not installed. The authorized 26.2 build must be placed at runtime/build/abyss-26.2-u2.html.";
+      "Original 26.2 runtime not installed. Extract the Eaglercraft 26.2 (zeus) offline HTML to runtime/build/eaglercraft-26.2.html.";
     launchButton.disabled = false;
   }
 });
