@@ -34,9 +34,11 @@
           <button class="primary-button" id="launchButton" type="button">
             <span class="play-icon">▶</span> LAUNCH CLIENT
           </button>
-          <a class="secondary-button" href="#about">PROJECT DETAILS <span>↗</span></a>
+          <label class="secondary-button file-button" for="runtimeFile">LOAD 26.2 HTML <span>＋</span></label>
+          <input id="runtimeFile" type="file" accept=".html,text/html" hidden>
+          <a class="secondary-button" href="https://dev.eaglercraft.com/downloads" target="_blank" rel="noopener">GET ORIGINAL 26.2 <span>↗</span></a>
         </div>
-        <p class="launch-note" id="launchStatus" role="status">Original 26.2 selected · runtime file not installed</p>
+        <p class="launch-note" id="launchStatus" role="status">Choose the original 26.2 HTML file, or install it in runtime/build.</p>
       </div>
       <div class="hero-art" aria-label="Abstract red Abyss emblem">
         <div class="orbit orbit-outer"></div>
@@ -72,8 +74,8 @@
       <div class="status-panel">
         <div class="status-row"><span>Abyss interface</span><b class="ready">READY</b></div>
         <div class="status-row"><span>26.2 target</span><b class="ready">SELECTED</b></div>
-        <div class="status-row"><span>Original 26.2 HTML</span><b class="pending">REQUIRED</b></div>
-        <div class="status-row"><span>Browser launch test</span><b class="pending">NOT TESTED</b></div>
+        <div class="status-row"><span>Original 26.2 HTML</span><b class="pending" id="runtimeState">NOT LOADED</b></div>
+        <div class="status-row"><span>Browser launch test</span><b class="pending" id="launchState">NOT TESTED</b></div>
       </div>
     </section>
   </main>
