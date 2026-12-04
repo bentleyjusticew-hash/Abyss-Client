@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Abyss Client — an original Eaglercraft 26.3 browser client project.">
+  <title>Abyss Client</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Abyss Client home">
+      <span class="brand-mark">A</span>
+      <span>ABYSS<span class="brand-light">CLIENT</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="active" href="#play">Play</a>
+      <a href="#settings">Settings</a>
+      <a href="#about">About</a>
+    </nav>
+    <span class="version-pill"><i></i> 26.3 TARGET</span>
+  </header>
+
+  <main>
+    <section class="hero" id="play">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> ORIGINAL EAGLERCRAFT PROJECT</p>
+        <h1>ENTER THE<br><em>ABYSS.</em></h1>
+        <p class="intro">A clean, custom-built browser client experience. Made for Minecraft 26.3, with the Abyss identity from the ground up.</p>
+        <div class="actions">
+          <button class="primary-button" id="launchButton" type="button">
+            <span class="play-icon">▶</span> LAUNCH CLIENT
+          </button>
+          <a class="secondary-button" href="#about">PROJECT DETAILS <span>↗</span></a>
+        </div>
+        <p class="launch-note" id="launchStatus" role="status">Runtime not installed yet · interface preview</p>
+      </div>
+      <div class="hero-art" aria-label="Abstract red Abyss emblem">
+        <div class="orbit orbit-outer"></div>
+        <div class="orbit orbit-inner"></div>
+        <div class="core"><span>A</span></div>
+        <div class="art-caption"><b>ABYSS</b><span>BEYOND THE SURFACE</span></div>
+      </div>
+    </section>
+
+    <section class="info-grid" id="settings">
+      <article class="info-card">
+        <span class="card-index">01 / TARGET</span>
+        <h2>Minecraft 26.3</h2>
+        <p>The project is being developed around the 26.3 target. Compatibility will be verified against the actual runtime before release.</p>
+      </article>
+      <article class="info-card">
+        <span class="card-index">02 / PLATFORM</span>
+        <h2>Browser first</h2>
+        <p>The first milestone is a browser build. Desktop packaging comes after the browser runtime works.</p>
+      </article>
+      <article class="info-card">
+        <span class="card-index">03 / IDENTITY</span>
+        <h2>Built as Abyss</h2>
+        <p>Custom dark interface, red accents, and project-owned UI code. No other client is used as the foundation.</p>
+      </article>
+    </section>
+
+    <section class="about" id="about">
+      <div>
+        <p class="eyebrow">PROJECT STATUS</p>
+        <h2>A new client.<br><em>A clean start.</em></h2>
+      </div>
+      <div class="status-panel">
+        <div class="status-row"><span>Interface shell</span><b class="ready">READY</b></div>
+        <div class="status-row"><span>Eaglercraft 26.3 runtime</span><b class="pending">NOT CONNECTED</b></div>
+        <div class="status-row"><span>Browser launch integration</span><b class="pending">IN PROGRESS</b></div>
+        <div class="status-row"><span>Desktop build</span><b class="muted">PLANNED</b></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>ABYSS CLIENT</span><span>ORIGINAL PROJECT · 26.3</span></footer>
+  <script src="./app.js"></script>
+</body>
+</html>
