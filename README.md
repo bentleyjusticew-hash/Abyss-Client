@@ -2,32 +2,24 @@
 
 Abyss Client is an original black/red browser launcher for the original Eaglercraft 26.2 (zeus) browser build.
 
+## Use it
+
+1. Open https://dev.eaglercraft.com/downloads
+2. Download **Eaglercraft 26.2 (zeus) offline** and extract the ZIP.
+3. Open Abyss Client in a browser.
+4. Select **LOAD 26.2 HTML** and choose the extracted standalone HTML file.
+5. Press **LAUNCH CLIENT**.
+
+For a self-hosted deployment, place the standalone HTML at `runtime/build/eaglercraft-26.2.html` and serve the project over HTTP(S).
+
 ## Scope
-- Target: original Eaglercraft 26.2 (zeus)
-- First deliverable: browser client
-- Desktop packaging: later, only if requested
-- Original Abyss launcher, UI, and project identity
-- No Incari, GX Client, Chromium Client, DylanClient, or other client fork is used as the Abyss codebase
 
-## Runtime foundation
+- Original Eaglercraft 26.2 (zeus), browser-only first milestone
+- Original Abyss launcher interface and branding
+- No client forks, Rust, or desktop wrapper in this milestone
 
-Abyss is designed to launch the original, separately obtained Eaglercraft 26.2 standalone HTML build. The upstream offline download is distributed as a ZIP containing one self-contained HTML file.
+The game HTML and Minecraft assets are not included in this repository. Keep the upstream build separate and follow its terms. Abyss currently wraps the original runtime; it does not modify the internal game engine or menus.
 
-Download the 26.2 (zeus) offline ZIP from the Eaglercraft downloads page, extract its HTML file, and place a copy at:
+## Status
 
-`runtime/build/eaglercraft-26.2.html`
-
-Do not commit the downloaded game build, Minecraft assets, account data, or other game files to this repository. Keep the original notices and follow the upstream terms.
-
-## Browser integration
-
-The Abyss launcher loads `runtime/build/eaglercraft-26.2.html` in an iframe when the file is present. The Abyss launcher supplies the black/red outer interface; it does not claim to have modified the internal Eaglercraft game menus or engine.
-
-## Current milestone
-- Original Abyss landing page and styling
-- Browser runtime host/launch integration
-- Original Eaglercraft 26.2 (zeus) selected as runtime
-- Runtime file is not included in this repository
-- Playable browser launch must still be tested after the runtime is placed locally
-
-The Abyss interface is original project code. The Eaglercraft runtime and game content retain their own rights and notices.
+The launcher supports selecting a local standalone HTML file and opening it in a full-screen iframe. Actual gameplay, browser compatibility, multiplayer, and saving still need testing.
